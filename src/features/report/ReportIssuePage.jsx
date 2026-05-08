@@ -190,7 +190,10 @@ export function ReportIssuePage() {
       } else {
         setIssueTypeId("");
         setSelectedIssueType(null);
-        showToast(`AI confidence is low (${Math.round(confidence * 100)}%). Please verify issue type before submitting.`, "warning");
+        showToast(
+          `AI confidence is low (${Math.round(confidence * 100)}%). Suggested issue type: ${matchedIssueType?.displayName || matchedIssueType?.name || result.issue}. Please verify issue type before submitting.`,
+          "warning",
+        );
         setAiPredictionFailed(false);
       }
     } catch (err) {
